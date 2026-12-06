@@ -148,14 +148,30 @@ AI System Design Project
 
 ---
 
+## Results (from the team's final report)
+TransGeo (DeiT-Small Siamese transformer, 512-d embeddings) fine-tuned for 20 epochs on a **subset of 1,026 drone–satellite pairs**, then evaluated with an exact FAISS index (`IndexFlatIP`).
+
+| Gallery size | Recall@1 | Recall@5 | Recall@10 |
+|---|---|---|---|
+| 100 satellite images | 10.0% | 32.0% | 44.0% |
+| 500 satellite images | 5.6% | 15.6% | 21.0% |
+
+- **Speed:** about 11 ms per image end to end (feature extraction + FAISS search) at batch size 1, and about 215 images/sec at batch size 8 or more. FAISS search over 500 images takes about 5 ms.
+- **Training loss:** dropped from 1.14 (epoch 1) to 0.48 (epoch 20).
+- **Explainability:** GradCAM and occlusion maps show the model focuses on roof edges and building outlines, which look similar from drone and satellite views.
+- **Stress tests:** Gaussian noise up to 50% didn't lower Recall@1. Blur and over-exposure changed it by a few queries in either direction.
+
+**Honest reading of the results:** random guessing would give Recall@1 of 0.2% on a 500-image gallery, so the model clearly learned useful matching. But it's far below the published full-dataset TransGeo results, because it was trained on a small subset for a short time. The stress tests use small query sets, so their changes of a few percent are within noise. Training on the full University-1652 dataset is the obvious next step.
+
 ## My contribution (Manar Ahmed)
+- **Final report:** wrote Chapter 1 (abstract) and Section 2.1 (scoping): the problem statement, target users and system scope, success metrics and KPIs, the feasibility and risk assessment, and ethical, legal and societal considerations.
+- **Planning report:** the experimentation plan, evaluation metrics (Recall@1/5/10, latency) and the plan for improving the model step by step.
 - **Model training (`train.py`):**
-  - Loads the TransGeo model (512-d embeddings) and runs a feature-shape check on a drone and satellite pair.
-  - Trains it with a **symmetric contrastive (InfoNCE) loss**: drone and satellite features are L2-normalized, compared with a similarity matrix (temperature 0.07), and cross-entropy is applied in both directions.
-  - Uses AdamW (lr 3e-5, weight decay 1e-4), a cosine-annealing schedule, batch size 16 and 20 epochs, then saves a checkpoint.
-- **Experimentation plan (project report):** the evaluation metrics (Recall@1/5/10, latency) and the plan for iteratively improving the models.
+  - Loads the TransGeo model and checks the drone and satellite feature shapes.
+  - Trains it with a **symmetric contrastive (InfoNCE) loss**: normalized drone and satellite features, a similarity matrix with temperature 0.07, and cross-entropy in both directions.
+  - AdamW (lr 3e-5, weight decay 1e-4), cosine-annealing schedule, batch size 16, 20 epochs, then saves a checkpoint.
 
 ## Notes
 - The modules were written as Google Colab cells and are run in order (`main.py` imports them in sequence). Some files use variables defined in earlier modules, so they aren't standalone scripts.
-- The repository contains code only; trained weights and run outputs (Recall@K results) are not included.
+- The repository contains code only. Trained weights and run outputs are not included; the results above come from the team's final report.
 - Dataset: [University-1652](https://github.com/layumi/University1652-Baseline) (request access from the authors).
