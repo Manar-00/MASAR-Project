@@ -1,5 +1,7 @@
 # MASAR: Drone-to-Satellite Geo-Localization System
 
+> **Fork note:** this is a team project from the AI System Design course at Umm Al-Qura University. The original repository is [Maria0Mamdooh/MASAR-Project](https://github.com/Maria0Mamdooh/MASAR-Project); this fork adds my role below.
+
 ## Overview
 
 MASAR is an AI-powered drone geo-localization system designed to determine the geographic location of a drone image by matching it with satellite imagery. The system is based on the TransGeo architecture and utilizes FAISS similarity search for efficient cross-view image retrieval.
@@ -142,3 +144,18 @@ Ghala Shahir
 Maria Alzahery
 
 AI System Design Project
+
+
+---
+
+## My contribution (Manar Ahmed)
+- **Model training (`train.py`):**
+  - Loads the TransGeo model (512-d embeddings) and runs a feature-shape check on a drone and satellite pair.
+  - Trains it with a **symmetric contrastive (InfoNCE) loss**: drone and satellite features are L2-normalized, compared with a similarity matrix (temperature 0.07), and cross-entropy is applied in both directions.
+  - Uses AdamW (lr 3e-5, weight decay 1e-4), a cosine-annealing schedule, batch size 16 and 20 epochs, then saves a checkpoint.
+- **Experimentation plan (project report):** the evaluation metrics (Recall@1/5/10, latency) and the plan for iteratively improving the models.
+
+## Notes
+- The modules were written as Google Colab cells and are run in order (`main.py` imports them in sequence). Some files use variables defined in earlier modules, so they aren't standalone scripts.
+- The repository contains code only; trained weights and run outputs (Recall@K results) are not included.
+- Dataset: [University-1652](https://github.com/layumi/University1652-Baseline) (request access from the authors).
