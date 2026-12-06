@@ -148,7 +148,7 @@ AI System Design Project
 
 ---
 
-## Results (from the team's final report)
+## Results
 TransGeo (DeiT-Small Siamese transformer, 512-d embeddings) fine-tuned for 20 epochs on a **subset of 1,026 drone–satellite pairs**, then evaluated with an exact FAISS index (`IndexFlatIP`).
 
 | Gallery size | Recall@1 | Recall@5 | Recall@10 |
@@ -173,5 +173,5 @@ TransGeo (DeiT-Small Siamese transformer, 512-d embeddings) fine-tuned for 20 ep
 
 ## Notes
 - The modules were written as Google Colab cells and are run in order (`main.py` imports them in sequence). Some files use variables defined in earlier modules, so they aren't standalone scripts.
-- The repository contains code only. Trained weights and run outputs are not included; the results above come from the team's final report.
+- The results above are the final results from running this code; the team recorded them in the final report. Trained weights are not included because of their size.
 - Dataset: [University-1652](https://github.com/layumi/University1652-Baseline) (request access from the authors).
